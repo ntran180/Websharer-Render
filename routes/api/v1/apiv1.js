@@ -26,6 +26,9 @@ router.get('/urls/preview', async (req, res, next) => {
 
         let previewHtml ='';
 
+        previewHtml += `<div class="card">` //creative part
+        previewHtml += `<div class="card-body">`
+        //meta tag display to html
         previewHtml += `<a href="${finalUrl}">`;
         previewHtml += `<p><strong>${finalTitle}</strong></p>`;
         previewHtml += `</a>`;
@@ -37,6 +40,8 @@ router.get('/urls/preview', async (req, res, next) => {
         if(finalDescription){
         previewHtml += `<p>${finalDescription}</p>`;
         }
+        previewHtml += `</div>`
+        previewHtml += `</div>`
         
         res.send(previewHtml);
        // res.send('Fetch works!')
